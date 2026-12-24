@@ -1,0 +1,110 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import Input from '@asvia/astro-ui/Input.astro';
+import Label from '@asvia/astro-ui/Label.astro';
+import Button from '@asvia/astro-ui/Button.astro';
+
+const defaultCode = `import Input from '@asvia/astro-ui/Input.astro';
+
+<Input type="email" placeholder="nama@domain.com" />`;
+
+const withLabelCode = `import Input from '@asvia/astro-ui/Input.astro';
+import Label from '@asvia/astro-ui/Label.astro';
+
+<div class="grid w-full max-w-sm gap-1.5">
+  <Label for="email">Email</Label>
+  <Input type="email" id="email" placeholder="nama@domain.com" />
+</div>`;
+
+const withButtonCode = `<div class="flex w-full max-w-sm items-center gap-2">
+  <Input type="email" placeholder="Masukkan email..." />
+  <Button type="submit">Subscribe</Button>
+</div>`;
+
+const disabledCode = `<Input disabled type="email" placeholder="Input dinonaktifkan" class="max-w-sm" />`;
+---
+
+<DocsLayout title="Input" description="Komponen kolom input form dengan focus ring dan dukungan state disabled.">
+  <div class="space-y-10">
+    <!-- Header -->
+    <div class="space-y-2 border-b border-border pb-6">
+      <h1 class="text-3xl font-bold tracking-tight">Input</h1>
+      <p class="text-muted-foreground text-base">
+        Menampilkan kolom isian form standar dengan fokus ring aksesibel dan dukungan seluruh atribut HTML input.
+      </p>
+    </div>
+
+    <!-- Default -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Default</h2>
+      <ComponentPreview code={defaultCode}>
+        <Input type="email" placeholder="nama@domain.com" class="max-w-sm" />
+      </ComponentPreview>
+    </section>
+
+    <!-- With Label -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">With Label</h2>
+      <p class="text-muted-foreground text-sm">
+        Padukan dengan komponen <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">Label</code> untuk aksesibilitas form yang baik.
+      </p>
+      <ComponentPreview code={withLabelCode}>
+        <div class="grid w-full max-w-sm gap-1.5">
+          <Label for="email">Email</Label>
+          <Input type="email" id="email" placeholder="nama@domain.com" />
+        </div>
+      </ComponentPreview>
+    </section>
+
+    <!-- With Button -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">With Button</h2>
+      <ComponentPreview code={withButtonCode}>
+        <div class="flex w-full max-w-sm items-center gap-2">
+          <Input type="email" placeholder="Masukkan email..." />
+          <Button type="submit">Subscribe</Button>
+        </div>
+      </ComponentPreview>
+    </section>
+
+    <!-- Disabled -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Disabled</h2>
+      <ComponentPreview code={disabledCode}>
+        <Input disabled type="email" placeholder="Input dinonaktifkan" class="max-w-sm" />
+      </ComponentPreview>
+    </section>
+
+    <!-- Props Reference -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">API Reference</h2>
+      <p class="text-muted-foreground text-sm">
+        Komponen ini mewarisi seluruh atribut standar HTML <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">&lt;input&gt;</code> seperti <code class="font-mono text-xs">type</code>, <code class="font-mono text-xs">placeholder</code>, <code class="font-mono text-xs">required</code>, dan <code class="font-mono text-xs">disabled</code>.
+      </p>
+      <div class="overflow-x-auto rounded-lg border border-border">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-border bg-muted/50 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-medium">Prop</th>
+              <th class="px-4 py-3 font-medium">Type</th>
+              <th class="px-4 py-3 font-medium">Default</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-mono text-xs">
+            <tr>
+              <td class="px-4 py-3 font-semibold">type</td>
+              <td class="text-muted-foreground px-4 py-3">HTMLInputTypeAttribute</td>
+              <td class="px-4 py-3">'text'</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">class</td>
+              <td class="text-muted-foreground px-4 py-3">string</td>
+              <td class="px-4 py-3">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

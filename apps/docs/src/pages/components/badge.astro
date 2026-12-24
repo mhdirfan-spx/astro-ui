@@ -1,0 +1,95 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import Badge from '@asvia/astro-ui/Badge.astro';
+
+const variantsCode = `import Badge from '@asvia/astro-ui/Badge.astro';
+
+<Badge>Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="outline">Outline</Badge>
+<Badge variant="destructive">Destructive</Badge>`;
+
+const customCode = `<Badge class="bg-emerald-500/15 text-emerald-600 border-emerald-500/20">
+  Active
+</Badge>
+<Badge class="bg-amber-500/15 text-amber-600 border-amber-500/20">
+  Pending
+</Badge>
+<Badge class="rounded-md">
+  Square Radius
+</Badge>`;
+---
+
+<DocsLayout title="Badge" description="Komponen label ringkas untuk status, tag, atau kategori.">
+  <div class="space-y-10">
+    <!-- Header -->
+    <div class="space-y-2 border-b border-border pb-6">
+      <h1 class="text-3xl font-bold tracking-tight">Badge</h1>
+      <p class="text-muted-foreground text-base">
+        Menampilkan label ringkas untuk indikator status, versi rilis, atau penanda kategori.
+      </p>
+    </div>
+
+    <!-- Variants -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Variants</h2>
+      <p class="text-muted-foreground text-sm">
+        Gunakan prop <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">variant</code> untuk menyesuaikan tampilan badge dengan konteks informasi.
+      </p>
+      <ComponentPreview code={variantsCode}>
+        <Badge>Default</Badge>
+        <Badge variant="secondary">Secondary</Badge>
+        <Badge variant="outline">Outline</Badge>
+        <Badge variant="destructive">Destructive</Badge>
+      </ComponentPreview>
+    </section>
+
+    <!-- Custom Styling -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Custom Colors & Radius</h2>
+      <p class="text-muted-foreground text-sm">
+        Timpa warna atau bentuk sudut menggunakan prop <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">class</code> tanpa bentrok.
+      </p>
+      <ComponentPreview code={customCode}>
+        <Badge class="border-emerald-500/20 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+          Active
+        </Badge>
+        <Badge class="border-amber-500/20 bg-amber-500/15 text-amber-600 dark:text-amber-400">
+          Pending
+        </Badge>
+        <Badge class="rounded-md">
+          Square Radius
+        </Badge>
+      </ComponentPreview>
+    </section>
+
+    <!-- Props Reference -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">API Reference</h2>
+      <div class="overflow-x-auto rounded-lg border border-border">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-border bg-muted/50 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-medium">Prop</th>
+              <th class="px-4 py-3 font-medium">Type</th>
+              <th class="px-4 py-3 font-medium">Default</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-mono text-xs">
+            <tr>
+              <td class="px-4 py-3 font-semibold">variant</td>
+              <td class="text-muted-foreground px-4 py-3">'default' | 'secondary' | 'outline' | 'destructive'</td>
+              <td class="px-4 py-3">'default'</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">class</td>
+              <td class="text-muted-foreground px-4 py-3">string</td>
+              <td class="px-4 py-3">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

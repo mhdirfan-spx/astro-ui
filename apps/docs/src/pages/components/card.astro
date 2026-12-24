@@ -1,0 +1,188 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPreview from '../../components/ComponentPreview.astro';
+import Card from '@asvia/astro-ui/Card.astro';
+import Button from '@asvia/astro-ui/Button.astro';
+import Input from '@asvia/astro-ui/Input.astro';
+import Label from '@asvia/astro-ui/Label.astro';
+import Badge from '@asvia/astro-ui/Badge.astro';
+
+const basicCode = `import Card from '@asvia/astro-ui/Card.astro';
+
+<Card class="max-w-sm">
+  <h3 class="font-semibold text-base">Notifikasi Sistem</h3>
+  <p class="text-muted-foreground text-sm mt-1">
+    Semua layanan server berjalan normal tanpa gangguan.
+  </p>
+</Card>`;
+
+const fullSlotsCode = `import Card from '@asvia/astro-ui/Card.astro';
+import Button from '@asvia/astro-ui/Button.astro';
+import Badge from '@asvia/astro-ui/Badge.astro';
+
+<Card class="w-full max-w-md">
+  <div slot="header" class="flex items-center justify-between">
+    <div>
+      <h3 class="font-semibold">Deploy Proyek</h3>
+      <p class="text-muted-foreground text-xs">Publikasikan versi terbaru ke edge.</p>
+    </div>
+    <Badge variant="secondary">Ready</Badge>
+  </div>
+
+  <p class="text-sm text-muted-foreground">
+    Build selesai dalam 1.4 detik. Klik tombol di bawah untuk mengarahkan trafik ke versi v0.1.0.
+  </p>
+
+  <div slot="footer" class="flex justify-end gap-2">
+    <Button variant="ghost" size="sm">Batal</Button>
+    <Button size="sm">Deploy</Button>
+  </div>
+</Card>`;
+
+const loginCardCode = `<Card class="w-full max-w-sm">
+  <div slot="header">
+    <h3 class="text-lg font-semibold">Masuk ke Akun</h3>
+    <p class="text-muted-foreground text-xs">Masukkan email dan kata sandi kamu.</p>
+  </div>
+
+  <form class="space-y-4">
+    <div class="space-y-1.5">
+      <Label for="card-email">Email</Label>
+      <Input id="card-email" type="email" placeholder="nama@domain.com" />
+    </div>
+    <div class="space-y-1.5">
+      <Label for="card-pass">Password</Label>
+      <Input id="card-pass" type="password" placeholder="••••••••" />
+    </div>
+  </form>
+
+  <div slot="footer">
+    <Button class="w-full">Sign In</Button>
+  </div>
+</Card>`;
+---
+
+<DocsLayout title="Card" description="Kontainer fleksibel dengan dukungan slot header, konten utama, dan footer.">
+  <div class="space-y-10">
+    <!-- Header -->
+    <div class="space-y-2 border-b border-border pb-6">
+      <h1 class="text-3xl font-bold tracking-tight">Card</h1>
+      <p class="text-muted-foreground text-base">
+        Kontainer serbaguna untuk mengelompokkan informasi terkait, lengkap dengan slot opsional untuk bagian atas dan bawah.
+      </p>
+    </div>
+
+    <!-- Basic Card -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Basic Card</h2>
+      <p class="text-muted-foreground text-sm">
+        Tanpa slot <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">header</code> atau <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">footer</code>, Card otomatis merender area konten utama saja.
+      </p>
+      <ComponentPreview code={basicCode}>
+        <Card class="w-full max-w-sm">
+          <h3 class="text-base font-semibold">Notifikasi Sistem</h3>
+          <p class="text-muted-foreground mt-1 text-sm">
+            Semua layanan server berjalan normal tanpa gangguan.
+          </p>
+        </Card>
+      </ComponentPreview>
+    </section>
+
+    <!-- With Header & Footer -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Header & Footer Slots</h2>
+      <p class="text-muted-foreground text-sm">
+        Gunakan atribut <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">slot="header"</code> dan <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">slot="footer"</code> untuk memisahkan judul dan tombol aksi.
+      </p>
+      <ComponentPreview code={fullSlotsCode}>
+        <Card class="w-full max-w-md">
+          <div slot="header" class="flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold">Deploy Proyek</h3>
+              <p class="text-muted-foreground text-xs">Publikasikan versi terbaru ke edge.</p>
+            </div>
+            <Badge variant="secondary">Ready</Badge>
+          </div>
+
+          <p class="text-muted-foreground text-sm">
+            Build selesai dalam 1.4 detik. Klik tombol di bawah untuk mengarahkan trafik ke versi v0.1.0.
+          </p>
+
+          <div slot="footer" class="flex justify-end gap-2">
+            <Button variant="ghost" size="sm">Batal</Button>
+            <Button size="sm">Deploy</Button>
+          </div>
+        </Card>
+      </ComponentPreview>
+    </section>
+
+    <!-- Composition Example -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Form Composition</h2>
+      <p class="text-muted-foreground text-sm">
+        Contoh menggabungkan <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">Card</code>, <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">Label</code>, <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">Input</code>, dan <code class="bg-secondary rounded px-1.5 py-0.5 font-mono text-xs">Button</code>.
+      </p>
+      <ComponentPreview code={loginCardCode}>
+        <Card class="w-full max-w-sm">
+          <div slot="header">
+            <h3 class="text-lg font-semibold">Masuk ke Akun</h3>
+            <p class="text-muted-foreground text-xs">Masukkan email dan kata sandi kamu.</p>
+          </div>
+
+          <form class="space-y-4">
+            <div class="space-y-1.5">
+              <Label for="card-email">Email</Label>
+              <Input id="card-email" type="email" placeholder="nama@domain.com" />
+            </div>
+            <div class="space-y-1.5">
+              <Label for="card-pass">Password</Label>
+              <Input id="card-pass" type="password" placeholder="••••••••" />
+            </div>
+          </form>
+
+          <div slot="footer">
+            <Button class="w-full">Sign In</Button>
+          </div>
+        </Card>
+      </ComponentPreview>
+    </section>
+
+    <!-- Slots & Props Reference -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight">Slots & API Reference</h2>
+      <div class="overflow-x-auto rounded-lg border border-border">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-border bg-muted/50 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3 font-medium">Name</th>
+              <th class="px-4 py-3 font-medium">Type</th>
+              <th class="px-4 py-3 font-medium">Description</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-mono text-xs">
+            <tr>
+              <td class="px-4 py-3 font-semibold">default</td>
+              <td class="text-muted-foreground px-4 py-3">slot</td>
+              <td class="text-muted-foreground px-4 py-3 font-sans">Area konten utama di tengah kartu</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">header</td>
+              <td class="text-muted-foreground px-4 py-3">slot (opsional)</td>
+              <td class="text-muted-foreground px-4 py-3 font-sans">Bagian atas kartu dengan garis pemisah bawah</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">footer</td>
+              <td class="text-muted-foreground px-4 py-3">slot (opsional)</td>
+              <td class="text-muted-foreground px-4 py-3 font-sans">Bagian bawah kartu dengan latar sedikit redup</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold">class</td>
+              <td class="text-muted-foreground px-4 py-3">string</td>
+              <td class="text-muted-foreground px-4 py-3 font-sans">Class tambahan untuk kontainer luar kartu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</DocsLayout>

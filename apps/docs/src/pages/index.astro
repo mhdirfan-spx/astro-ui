@@ -1,0 +1,37 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import Button from '@asvia/astro-ui/Button.astro';
+import Badge from '@asvia/astro-ui/Badge.astro';
+---
+
+<DocsLayout title="Introduction">
+  <div class="space-y-8">
+    <div class="space-y-3 border-b border-border pb-8">
+      <Badge variant="outline">Astro + Tailwind CSS v4</Badge>
+      <h1 class="text-3xl font-bold tracking-tight">Introduction</h1>
+      <p class="text-muted-foreground text-base leading-relaxed">
+        <strong>@asvia/astro-ui</strong> adalah kumpulan komponen antarmuka ringan dan modular yang dibangun khusus untuk ekosistem Astro dengan Tailwind CSS v4.
+      </p>
+      <div class="pt-2">
+        <a href="/components/button">
+          <Button>Mulai dari Komponen Button</Button>
+        </a>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-xl font-semibold tracking-tight">1. Instalasi Package</h2>
+      <pre class="overflow-x-auto rounded-lg border border-border bg-zinc-950 p-4 font-mono text-xs text-zinc-200"><code>npm install @asvia/astro-ui</code></pre>
+    </div>
+
+    <div class="space-y-4">
+      <h2 class="text-xl font-semibold tracking-tight">2. Konfigurasi Stylesheet</h2>
+      <p class="text-muted-foreground text-sm">
+        Impor stylesheet bawaan tepat di bawah Tailwind pada file CSS global kamu agar seluruh design token dan utility class terbaca otomatis.
+      </p>
+      <pre class="overflow-x-auto rounded-lg border border-border bg-zinc-950 p-4 font-mono text-xs text-zinc-200"><code>/* src/styles/global.css */
+@import "tailwindcss";
+@import "@asvia/astro-ui/styles.css";</code></pre>
+    </div>
+  </div>
+</DocsLayout>
